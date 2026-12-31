@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <EditText
+            android:id="@+id/etServer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="服务器地址 (serverAddr)"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/etPort"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="服务器端口 (serverPort，默认 7000)"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/etToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Token (auth.token)"
+            android:inputType="text" />
+
+        <Spinner
+            android:id="@+id/spProtocol"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <EditText
+            android:id="@+id/etLocalPort"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="本地端口 (localPort)"
+            android:inputType="number" />
+
+        <EditText
+            android:id="@+id/etRemotePort"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="远程端口 (remotePort)"
+            android:inputType="number" />
+
+        <Button
+            android:id="@+id/btnToggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="启动 frpc" />
+
+    </LinearLayout>
+</ScrollView>
