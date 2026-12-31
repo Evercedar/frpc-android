@@ -1,0 +1,39 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download frpc binary (arm64)
+        run: |
+          curl -L -o /tmp/frp.tar.gz https://github.com/fatedier/frp/releases/download/v0.61.1/frp_0.61.1_linux_arm64.tar.gz
+          tar -xzf /tmp/frp.tar.gz -C /tmp
+          mkdir -p app/src/main/assets
+          cp /tmp/frp_0.61.1_linux_arm64/frpc app/src/main/assets/frpc_arm64
+          chmod +x app/src/main/assets/frpc_arm64
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Build APK
+        run: gradle assembleRelease --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: frpc-release
+          path: app/build/outputs/apk/release/*.apk
