@@ -24,6 +24,19 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Generate signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore /tmp/frpc-release.jks \
+            -alias frpc \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass Evercedar2026 -keypass Evercedar2026 \
+            -dname "CN=frpc, OU=dev, O=frpc, L=NA, ST=NA, C=US"
+          echo "KEYSTORE_FILE=/tmp/frpc-release.jks" >> $GITHUB_ENV
+          echo "KEYSTORE_PASSWORD=Evercedar2026" >> $GITHUB_ENV
+          echo "KEY_ALIAS=frpc" >> $GITHUB_ENV
+          echo "KEY_PASSWORD=Evercedar2026" >> $GITHUB_ENV
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
